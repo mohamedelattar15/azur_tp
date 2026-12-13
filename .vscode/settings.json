@@ -1,0 +1,8 @@
+{
+    "appService.zipIgnorePattern": [
+        "node_modules{,/**}",
+        ".vscode{,/**}"
+    ],
+    "appService.defaultWebAppToDeploy": "/subscriptions/dbdd5a81-395a-4b26-92cb-f892e5bd1a75/resourceGroups/RG-TP-Azure/providers/Microsoft.Web/sites/tp-azure-web-mohamed2027",
+    "appService.deploySubpath": "app"
+}
