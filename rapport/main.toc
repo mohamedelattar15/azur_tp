@@ -1,0 +1,23 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{Liste des figures}{2}{section*.1}%
+\contentsline {section}{Introduction}{2}{section*.2}%
+\contentsline {section}{\numberline {1}Plateformes d’IA générative}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Comparaison tarifaire à modèle constant}{3}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Valeur du cloud pour l’université}{4}{section.2}%
+\contentsline {section}{\numberline {3}Services cloud et stratégies de migration}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Architecture proposée}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Application des 7 R}{5}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Risques, conformité et souveraineté}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Risques et mesures de maîtrise}{6}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Loi marocaine 09-08 et procédure CNDP}{7}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Hébergement au Maroc et réversibilité}{7}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Expérimentation avec Azure for Students}{7}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Abonnement et relevé initial}{7}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Création et configuration de la ressource}{8}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Publication du code et tests}{8}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Crédit après publication, budget et nettoyage}{8}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Captures du laboratoire Azure}{10}{subsection.5.5}%
+\contentsline {subsubsection}{\numberline {5.5.1}Crédit initial et groupe de ressources}{10}{subsubsection.5.5.1}%
+\contentsline {subsubsection}{\numberline {5.5.2}Configuration et création de la Web App}{11}{subsubsection.5.5.2}%
+\contentsline {subsubsection}{\numberline {5.5.3}Publication et accès public}{12}{subsubsection.5.5.3}%
+\contentsline {section}{Conclusion}{12}{section*.11}%
