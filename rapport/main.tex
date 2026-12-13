@@ -21,7 +21,8 @@
 \definecolor{accent}{HTML}{205B76}
 \definecolor{pale}{HTML}{EFF5F8}
 \hypersetup{colorlinks=true,linkcolor=navy,urlcolor=accent,citecolor=accent,
-  pdftitle={Cloud et Edge Computing},pdfsubject={Rapport du TP 1}}
+  pdftitle={Cloud et Edge Computing},pdfsubject={Rapport du TP 1},
+  pdfauthor={MOHAMED EL ATTAR}}
 \urlstyle{same}
 \titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{.65em}{}
 \titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.60em}{}
@@ -38,7 +39,10 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
-\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\figurename}{Figure}}
+\addto\captionsfrench{%
+  \renewcommand{\tablename}{Tableau}%
+  \renewcommand{\figurename}{Figure}%
+  \renewcommand{\listfigurename}{Liste des figures}}
 \newcommand{\question}[1]{\FloatBarrier\Needspace{5\baselineskip}\section{#1}}
 \newcommand{\screenshot}[4]{%
   \par\medskip\noindent\begin{minipage}{\linewidth}
@@ -67,13 +71,20 @@ et expérimentation sur Azure\par}
 {\color{accent}\rule{.38\linewidth}{1.2pt}}
 
 \vfill
-{\large Sujet proposé par\par}
+{\large Réalisé par\par}
+{\Large\bfseries MOHAMED EL ATTAR\par}
+\vspace{8mm}
+{\large Encadré par\par}
 {\Large\bfseries Pr C. El Amrani\par}
 \vspace{8mm}
 {\large Décembre 2026\par}
 \end{titlepage}
 \hypersetup{pageanchor=true}
 \tableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\listfigurename}
+\listoffigures
 \input{sections/introduction}
 \input{sections/q1-plateformes-genai}
 \input{sections/q2-valeur-universite}
