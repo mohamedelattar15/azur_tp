@@ -1,0 +1,41 @@
+\clearpage
+\question{Plateformes d’IA générative}
+\label{sec:genai}
+Amazon Bedrock et Microsoft Foundry donnent accès à plusieurs familles de modèles. Le catalogue Bedrock comprend notamment Amazon Nova, Claude et des modèles Meta. Foundry propose notamment des modèles OpenAI, Phi, Claude et Meta. Pour un service universitaire, le choix dépend autant de la disponibilité régionale, des modalités d’achat et du périmètre de traitement que des capacités du modèle \autocite{awsModels,foundryModels,foundryClaude}.
+
+\begin{table}[!htbp]
+\caption{Comparaison des modes de déploiement et des outils d’agents}
+\label{tab:genai}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.21\linewidth}YY@{}}
+\toprule
+Critère & Amazon Bedrock et AgentCore & Microsoft Foundry \\
+\midrule
+Tarification & À la demande par jeton pour les modèles textuels concernés. Inférence par lot sur les modèles éligibles. Capacité provisionnée ou réservée selon l’offre. & Standard par jeton, traitement par lot ou capacité provisionnée en PTU selon le modèle. Les modèles partenaires peuvent relever de conditions propres. \\
+Agents et MCP & AgentCore Runtime héberge l’exécution. AgentCore Gateway permet d’exposer des outils via MCP. & Foundry Agent Service orchestre modèles et outils et peut se connecter à des serveurs MCP. \\
+Résidence & Inférence régionale, routage dans une zone géographique ou routage mondial selon le modèle et le profil. & Périmètres régional, Data Zone ou Global selon le modèle. Pour les modèles partenaires, vérifier également l’hébergeur et ses conditions. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La tarification et la disponibilité de ces modes dépendent du modèle choisi \autocite{awsPricing,awsAgent,foundryDeploy,foundryBilling,foundryMcp}. Avant de connecter un outil MCP à un agent, il faut vérifier les droits accordés, les données transmises et le lieu d’exécution du serveur. Les paramètres de résidence de l’inférence ne décrivent pas à eux seuls les flux des outils et des journaux.
+
+\subsection{Comparaison tarifaire à modèle constant}
+
+Le tableau~\ref{tab:prix} reprend les prix catalogue d’Anthropic en vigueur au \textbf{27 mai 2026}. Les montants sont exprimés en dollars américains par million de jetons d’entrée ou de sortie. Les régions indiquées sont celles du point d’appel ou du déploiement considéré. Le périmètre d’inférence est mondial dans les deux lignes \autocite[pp.~5 et 12]{anthropicRates}\autocite{awsSonnet,foundryPartners}.
+
+\begin{table}[!htbp]
+\caption{Claude Sonnet 4.6 en mode standard, prix catalogue au 27 mai 2026}
+\label{tab:prix}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth}Yrr@{}}
+\toprule
+Plateforme & Région et périmètre & Entrée & Sortie \\
+\midrule
+Amazon Bedrock & Virginie du Nord (\texttt{us-east-1}), Global Cross-Region & 3,00 & 15,00 \\
+Microsoft Foundry & East US (\texttt{eastus}), Global Standard & 3,00 & 15,00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Avec un million de jetons d’entrée et 200\,000 de sortie, l’inférence standard revient à 6,00~USD dans les deux configurations de référence, hors cache, outils et remises. Il s’agit d’un calcul à partir du barème daté. Pour un assistant documentaire sur des ressources publiques, le paiement à la demande convient à un usage irrégulier. Le traitement par lot est à examiner pour des tâches différées, comme le classement d’un corpus. Un volume soutenu et mesuré peut justifier une capacité réservée. Dès que le corpus comprend des données personnelles, le profil de routage, le stockage et les outils doivent être contrôlés avant le choix du tarif.

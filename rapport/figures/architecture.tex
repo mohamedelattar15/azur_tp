@@ -1,0 +1,22 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=accent,rounded corners=3pt,fill=pale,align=center,
+    font=\small,inner sep=6pt,minimum height=11mm},
+  line/.style={-{Stealth[length=2mm]},thick,draw=accent}]
+\node[box,text width=39mm] (people) {Étudiants et personnel};
+\node[box,below=7mm of people,text width=39mm] (id) {Identité institutionnelle\\et gestion des accès};
+\node[box,below left=8mm and 5mm of id,text width=37mm,anchor=north east] (local)
+  {SI institutionnel\\Dossiers étudiants};
+\node[box,below=8mm of id,text width=45mm] (apps)
+  {Services cloud\\Site, Moodle, messagerie};
+\node[box,below right=8mm and 5mm of id,text width=37mm,anchor=north west] (compute)
+  {Usages ciblés\\Calcul et IA sur corpus autorisé};
+\draw[line] (people) -- (id);
+\draw[line] (id.south west) -- (local.north);
+\draw[line] (id) -- (apps);
+\draw[line] (id.south east) -- (compute.north);
+\end{tikzpicture}
+\caption{Architecture hybride proposée. Les flèches représentent les accès, sans présumer d’une synchronisation des dossiers étudiants.}
+\label{fig:architecture}
+\end{figure}

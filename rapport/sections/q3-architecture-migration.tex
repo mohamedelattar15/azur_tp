@@ -1,0 +1,29 @@
+\question{Services cloud et stratégies de migration}
+\subsection{Architecture proposée}
+Le \textbf{SaaS} convient à une fonction normalisée comme la messagerie. Le \textbf{PaaS} laisse à l’université la maîtrise du code et des données tout en déléguant une partie de l’exploitation. L’\textbf{IaaS} laisse la maîtrise du système et des bibliothèques, ce qui facilite la reprise de certains environnements de calcul. Les \textbf{services IA} peuvent être évalués sur un corpus public avant d’autoriser de nouvelles sources. L’établissement centraliserait la gestion des accès et conserverait la maîtrise des flux entre les services \autocite{azureChoices,caf}.
+
+\input{figures/architecture}
+Le schéma distingue les services publics et pédagogiques des dossiers étudiants conservés sur le SI institutionnel. Toute nouvelle copie ou synchronisation de données personnelles ferait l’objet d’un examen préalable (section~\ref{sec:risques}).
+
+\subsection{Application des 7 R}
+Les options sont \emph{Retire} (retirer), \emph{Retain} (conserver), \emph{Rehost} (réhéberger avec peu de changements), \emph{Relocate} (déplacer un environnement au niveau de l’infrastructure), \emph{Repurchase} (remplacer par un produit), \emph{Replatform} (adapter la plateforme) et \emph{Refactor} (reconcevoir) \autocite{aws7r}. Le tableau~\ref{tab:migration} applique un choix à chaque application du scénario.
+
+\begin{table}[!htbp]
+\caption{Stratégies proposées pour cinq applications universitaires}
+\label{tab:migration}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.17\linewidth}L{.24\linewidth}Y@{}}
+\toprule
+Application & Choix et cible & Contrainte qui motive le choix \\
+\midrule
+Messagerie & \textbf{Repurchase}, suite SaaS & La fonction est standardisée et exploitable par abonnement. La migration dépend des licences, de la reprise des boîtes et archives, de l’identité, de la durée de conservation et des conditions de transfert. \\
+Moodle & \textbf{Replatform}, hébergement applicatif et base gérés & Le contenu et la logique pédagogique doivent être conservés. Tester les extensions, les tâches planifiées, le stockage des fichiers et la charge d’examen avant la bascule. \\
+Dossiers étudiants & \textbf{Retain}, SI institutionnel & Les dossiers nominatifs et les interfaces de scolarité demandent une analyse juridique et technique préalable. Maintenir le service sur son hébergement actuel pendant cet examen. \\
+Calcul de recherche & \textbf{Rehost}, machines virtuelles IaaS & Un environnement compatible avec les bibliothèques existantes peut absorber une campagne ponctuelle. Valider les licences et l’accès aux jeux de données, puis arrêter les instances en fin de calcul. \\
+Site vitrine & \textbf{Replatform}, hébergement web PaaS & Conserver les contenus et le CMS si ses dépendances sont prises en charge. La faible sensibilité des contenus publics en fait un candidat au pilote, après validation du DNS et des sauvegardes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+Le site vitrine ouvre la migration. Moodle peut être testé hors examens, la messagerie sur un lot pilote et le calcul de recherche sur une campagne limitée.

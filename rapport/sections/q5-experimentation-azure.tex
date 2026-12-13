@@ -1,0 +1,48 @@
+\question{Expérimentation avec Azure for Students}
+\subsection{Abonnement et relevé initial}
+L’offre Azure for Students prévoit un crédit de 100~USD utilisable pendant douze mois, sans carte bancaire, pour les étudiants remplissant les conditions de l’offre. L’inscription implique la vérification du statut étudiant. L’accès aux services dépend des conditions de l’offre, des quotas et du crédit disponible. Les quantités gratuites applicables à certains services ont leurs propres limites \autocite{azureStudents,studentCredit}.
+
+L’abonnement était actif. Avant la création de la Web App, Azure Education affichait 100~USD disponibles sur 100~USD, 0,00~USD pour les coûts de décembre et une expiration au 12 décembre 2027 (figure~\ref{fig:credit}). Le coût indiqué correspond au relevé affiché à ce moment.
+
+\subsection{Création et configuration de la ressource}
+Le groupe \texttt{RG-TP-Azure} a été créé en \emph{France Central} (figure~\ref{fig:groupe}). La politique régionale rencontrée lors de la création de la Web App a conduit à choisir \emph{Spain Central} pour l’application. La région du groupe et celle de la ressource sont deux champs distincts. La Web App \texttt{tp-azure-web-mohamed2027} a été créée sur Linux avec Node.js~22 LTS et le plan \texttt{ASP-RGTPAzure-81f0} en \textbf{Free F1}. L’état \emph{Running} et le SKU ont été confirmés dans le portail. Le niveau gratuit convient à une démonstration, avec les limites du plan partagé \autocite{azurePlans,azureNode}.
+
+\subsection{Publication du code et tests}
+Le dossier \texttt{app/} contient un serveur Node.js et des fichiers HTML/CSS. Après les tests locaux, le déploiement a été effectué avec l’extension Azure App Service de VS Code. Seul le dossier applicatif a été sélectionné. La connexion Microsoft Entra a permis de publier sur la ressource existante avec l’authentification de base désactivée \autocite{azureAuth}. Le journal VS Code indique une publication réussie en \textbf{11 secondes} (figure~\ref{fig:deploy}). Cette durée correspond à l’opération de publication enregistrée par l’extension.
+
+\begin{table}[!htbp]
+\caption{Contrôles réalisés sur le domaine public Azure}
+\label{tab:tests}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth}L{.20\linewidth}Y@{}}
+\toprule
+Requête & Résultat & Vérification \\
+\midrule
+\texttt{GET /} & HTTP 200 & La page \emph{My First Azure Web App} s’affiche et reprend la configuration confirmée. Voir la figure~\ref{fig:app}. \\
+\texttt{GET /health} & HTTP 200 & La réponse JSON contient \texttt{\{"status":"ok"\}}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Crédit après publication, budget et nettoyage}
+
+\begin{table}[!htbp]
+\caption{Relevés de crédit et état du suivi des dépenses}
+\label{tab:credit}
+\small
+\begin{tabularx}{\linewidth}{@{}Y L{.23\linewidth} L{.24\linewidth}@{}}
+\toprule
+Moment du contrôle & Crédit disponible & Coûts affichés \\
+\midrule
+Avant la création de la Web App & 100~USD sur 100~USD & 0,00~USD \\
+Après la création, avant la publication du code & 100~USD sur 100~USD & 0,00~USD \\
+Après la publication du code & Relevé non fourni & Relevé non fourni \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le relevé intermédiaire a été confirmé dans la conversation de suivi. Le coût après publication reste à vérifier dans \emph{Education → Overview}. La disponibilité d’une alerte budgétaire sur cet abonnement n’a pas été confirmée. Si la fonction est accessible, le paramétrage se fait dans \emph{Cost Management → Budgets} en vérifiant le périmètre et les destinataires \autocite{azureBudgets}.
+
+La suppression des ressources du TP n’est pas attestée. Après sauvegarde des preuves, il faudra inventorier le contenu de \texttt{RG-TP-Azure}, vérifier que toutes les ressources à supprimer relèvent du TP, puis contrôler la disparition du groupe et de ses ressources dans le portail \autocite{azureDelete}.
+
+\textbf{Retour sur l’expérience.} La sélection du dossier dans VS Code a permis de cibler l’application existante. La principale difficulté documentée a été le choix d’une région autorisée. Les tests publics ont permis de vérifier séparément la réponse HTML et le fonctionnement de la route de santé. Le temps total de mise en place n’a pas été mesuré.

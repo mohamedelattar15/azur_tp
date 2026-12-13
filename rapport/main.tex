@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\usepackage{csquotes}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins,needspace}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{titlesec,fancyhdr}
+\usepackage{hyperref}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3]{biblatex}
+\addbibresource{references.bib}
+\definecolor{navy}{HTML}{15304E}
+\definecolor{accent}{HTML}{205B76}
+\definecolor{pale}{HTML}{EFF5F8}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=accent,citecolor=accent,
+  pdftitle={Cloud et Edge Computing},pdfsubject={Rapport du TP 1}}
+\urlstyle{same}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.60em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Cloud \& Edge Computing}
+\fancyhead[R]{\small TP 1}
+\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\figurename}{Figure}}
+\newcommand{\question}[1]{\FloatBarrier\Needspace{5\baselineskip}\section{#1}}
+\newcommand{\screenshot}[4]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \includegraphics[width=#1,height=.38\textheight,keepaspectratio]{#2}
+  \captionsetup{hypcap=false}
+  \captionof{figure}{#3}\label{#4}
+  \end{minipage}\par}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent
+\includegraphics[width=.47\linewidth,height=24mm,keepaspectratio]{../logo/logo-uae-1024x297.png}
+\hfill
+\includegraphics[width=.42\linewidth,height=24mm,keepaspectratio]{../logo/fst-1024x383.png}
+\vspace*{32mm}
+
+{\large\bfseries\color{accent} Rapport de travaux pratiques \textbullet{} TP 1\par}
+\vspace{5mm}
+{\Huge\bfseries\color{navy} Cloud \& Edge Computing\par}
+\vspace{5mm}
+{\Large Plateformes d’IA générative, migration universitaire\\[2pt]
+et expérimentation sur Azure\par}
+\vspace{9mm}
+{\color{accent}\rule{.38\linewidth}{1.2pt}}
+
+\vfill
+{\large Sujet proposé par\par}
+{\Large\bfseries Pr C. El Amrani\par}
+\vspace{8mm}
+{\large Décembre 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\input{sections/introduction}
+\input{sections/q1-plateformes-genai}
+\input{sections/q2-valeur-universite}
+\input{sections/q3-architecture-migration}
+\input{sections/q4-risques-conformite}
+\input{sections/q5-experimentation-azure}
+\FloatBarrier
+\input{sections/conclusion}
+\clearpage
+\printbibliography[heading=bibintoc,title={Références}]
+\clearpage
+\appendix
+\input{sections/annexes}
+\end{document}

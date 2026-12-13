@@ -1,0 +1,31 @@
+\question{Risques, conformité et souveraineté}
+\label{sec:risques}
+
+\subsection{Risques et mesures de maîtrise}
+\begin{table}[!htbp]
+\caption{Registre synthétique des risques pour l’université}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.20\linewidth}YY@{}}
+\toprule
+Risque & Situation à prévenir & Mesure proposée \\
+\midrule
+Souveraineté & Sauvegarde, journal ou accès de support hors du périmètre prévu. & Cartographier les flux, vérifier les clauses et contrôler les lieux de stockage et de traitement. \\
+Coûts & Ressources laissées actives, hausse de trafic ou inférence sans limite. & Suivre les coûts par service, définir des seuils et automatiser l’arrêt des environnements temporaires. \\
+Dépendance & Formats ou API difficiles à remplacer. & Tester l’export et tenir une procédure de réinstallation sur une cible de repli. \\
+Sécurité et continuité & Compte compromis, suppression accidentelle ou panne en période d’examen. & Restreindre les privilèges, activer l’authentification multifacteur et tester la restauration. \\
+IA générative & Divulgation d’un document, instruction malveillante dans un corpus, réponse erronée. & Limiter les droits des outils, filtrer les données envoyées et prévoir une validation humaine des réponses sensibles. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Loi marocaine 09-08 et procédure CNDP}
+Les identifiants, notes et dossiers nominatifs relèvent des données à caractère personnel. L’université doit définir la finalité du traitement, déterminer son rôle et les obligations de ses sous-traitants, fixer les durées de conservation et établir les mesures de sécurité. Elle identifie ensuite la formalité applicable au traitement auprès de la Commission nationale de contrôle de la protection des données à caractère personnel (CNDP) \autocite{loi0908,decret0908}.
+
+L’article~43 exige un niveau de protection suffisant dans l’État destinataire et confie à la CNDP l’établissement de la liste correspondante. Pour un État hors liste, l’article~44 prévoit notamment le consentement exprès, certains cas de nécessité, un accord international applicable ou une autorisation expresse de la CNDP lorsque des garanties suffisantes sont apportées. Un engagement contractuel peut contribuer à ces garanties. Le choix de la base retenue doit correspondre au transfert réel et être documenté \autocite[art.~43 et 44]{loi0908}.
+
+La procédure publiée par la CNDP renvoie au formulaire F118. Elle demande de régulariser au préalable la déclaration ou l’autorisation du traitement sous-jacent avant l’octroi de l’autorisation de transfert. Le dossier décrit notamment la finalité, les catégories de données, les destinataires, la destination et les garanties. La CNDP indique un délai de deux mois, prorogeable une fois, pour un dossier complet \autocite[art.~46 à 49]{decret0908}\autocite{cndpTransfert}. Pour une solution de scolarité à l’étranger, l’analyse doit couvrir la base principale, les répliques, les sauvegardes, les flux de télémétrie et les accès distants des prestataires.
+
+\subsection{Hébergement au Maroc et réversibilité}
+Oracle indique la disponibilité de la région publique \emph{Morocco West (Casablanca)} depuis le 20~février 2026, avec un domaine de disponibilité. Cette région et les centres de données nationaux sont des options pour conserver certaines charges au Maroc, sous réserve de vérifier les services réellement disponibles, les sauvegardes, le support et les contrats. La localisation physique et la conformité du service doivent être vérifiées séparément. Le décret n\textsuperscript{o}~2-24-921 et le référentiel de la DGSSI encadrent la qualification des prestataires pour les entités et les systèmes entrant dans leur champ. Il faut vérifier l’applicabilité au service envisagé et la qualification du prestataire sur le périmètre concerné \autocite{oracleCasa,dgssiCloud}.
+
+\textbf{Stratégie de sortie.} Dès le contrat, prévoir les formats d’export, les délais, les coûts et le sort des copies. Exporter périodiquement les données et configurations, puis tester une restauration sur un environnement de repli. Avant la bascule, vérifier l’intégrité des données et le délai de reprise. Révoquer les accès après validation, puis obtenir la confirmation de suppression des copies selon les obligations de conservation.

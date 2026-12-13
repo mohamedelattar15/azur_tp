@@ -1,0 +1,24 @@
+\question{Valeur du cloud pour l’université}
+Une adoption progressive paraît utile pour un établissement dont certains services subissent des pics temporaires et dont l’équipe souhaite réduire le délai de mise à disposition. La valeur dépend du coût complet, de la qualité du réseau et des tâches d’exploitation que l’université peut effectivement confier au fournisseur \autocite{caf,azureCalc}.
+
+\textbf{Faits disponibles.} L’énoncé désigne l’université comme cas d’étude et cite les inscriptions et les examens comme exemples de pics. Le laboratoire a démontré la publication d’une petite application sur un PaaS. Il ne fournit ni inventaire du SI de l’établissement, ni historique de charge, ni coût d’exploitation universitaire.
+
+\textbf{Hypothèses de travail.} Le scénario suppose que l’établissement exploite des applications aux profils distincts, qu’une partie des données étudiantes est à caractère personnel et qu’il peut mesurer la fréquentation avant et après un pilote. Les pics, la maturité de l’équipe et les gains potentiels restent à confirmer par des données internes.
+
+\begin{table}[!htbp]
+\caption{Grille d’évaluation du cloud pour le cas universitaire}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}YY@{}}
+\toprule
+Critère & Bénéfice envisageable & Vérification avant décision \\
+\midrule
+Coût et capacité & Adapter la capacité à la demande et éviter un surdimensionnement permanent. & Comparer sur une même période les licences, usages, transferts, sauvegardes, support et temps d’exploitation. \\
+Délai de livraison & Mettre rapidement à disposition un environnement de test ou un site public. & Mesurer le délai jusqu’à la mise en service, y compris intégration, validation et formation. \\
+Inscriptions et examens & Absorber une hausse temporaire si toute la chaîne peut suivre. & Tester la charge sur l’application, la base, l’identité et le réseau. Fixer un objectif de temps de réponse. \\
+Données et SI existant & Moderniser certains services en conservant les dépendances nécessaires. & Classer les données, recenser les interfaces et vérifier la restauration ainsi que les conditions d’hébergement. \\
+Préparation à l’IA & Tester un assistant sur un corpus public ou autorisé. & Désigner les responsables du corpus et mesurer la qualité, les erreurs et les coûts par cas d’usage. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Un premier pilote sur le site vitrine ou sur un environnement pédagogique isolé permettrait de mesurer le coût et le délai de mise en service. Le passage aux examens ou aux dossiers étudiants interviendrait après vérification des dépendances, de la restauration et des exigences de protection des données. En l’absence de chiffres internes, aucun gain budgétaire chiffré n’est retenu.
